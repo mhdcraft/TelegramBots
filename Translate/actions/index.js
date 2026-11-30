@@ -10,7 +10,12 @@ const homeMenu = (ctx) => {
 };
 
 const sendLanguageKeyboard = async ({ ctx, provider, keyboard }) => {
-  await client.hSet(`user:${ctx.chatId}`, { provider });
+  const key = `user:${ctx.chatId}`;
+  await client
+    .multi()
+    .hSet(key, { provider })
+    .expire(key, 60 * 60 * 24)
+    .exec();
   await ctx.editMessageText({
     text: msgList.select_lang,
     reply_markup: keyboard,
@@ -18,7 +23,12 @@ const sendLanguageKeyboard = async ({ ctx, provider, keyboard }) => {
 };
 
 const saveTargetlang = async ({ ctx, lang }) => {
-  await client.hSet(`user:${ctx.chatId}`, { targetLang: lang });
+  const key = `user:${ctx.chatId}`;
+  await client
+    .multi()
+    .hSet(key, { targetLang: lang })
+    .expire(key, 60 * 60 * 24)
+    .exec();
   await ctx.editMessageText({
     text: msgList.send_text,
   });
