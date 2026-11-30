@@ -15,11 +15,15 @@ const googleDestinationLanguage = new InlineKeyboardBuilder()
 const microsoftDestinationLanguage = new InlineKeyboardBuilder()
   .text("فارسی", "fa")
   .text("انگلیسی", "en")
+  .row()
+  .text("آلمانی", "de")
   .build();
 
 const yandexDestinationLanguage = new InlineKeyboardBuilder()
   .text("فارسی", "fa")
   .text("انگلیسی", "en")
+  .row()
+  .text("عربی", "ar")
   .build();
 
 module.exports = {
