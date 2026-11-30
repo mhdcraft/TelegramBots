@@ -103,7 +103,7 @@ node index.js
 ```
 
 > 🔑 Get your bot token from [@BotFather](https://t.me/BotFather).
-> Some bots need extra services (e.g. Redis or an API token) — check each bot's README.
+> Some bots need extra services (Redis or an API token) check each bot's README.
 
 ---
 
