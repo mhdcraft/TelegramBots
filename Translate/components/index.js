@@ -26,9 +26,14 @@ const yandexDestinationLanguage = new InlineKeyboardBuilder()
   .text("عربی", "ar")
   .build();
 
+const resetSettingsInlineKeyboard = new InlineKeyboardBuilder()
+  .text("تنظیم مجدد مترجم 🔄️", "reset")
+  .build();
+
 module.exports = {
   homeMenuInlineKeyboard,
   googleDestinationLanguage,
   microsoftDestinationLanguage,
   yandexDestinationLanguage,
+  resetSettingsInlineKeyboard,
 };

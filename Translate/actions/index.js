@@ -53,9 +53,18 @@ const requestTranslation = async ({ provider, targetLang, userText }) => {
   return data.result;
 };
 
+const resetSettings = async (ctx) => {
+  await client.del(`user:${ctx.chatId}`);
+  await ctx.reply({
+    text: msgList.reset_setting,
+    reply_markup: homeMenuInlineKeyboard,
+  });
+};
+
 module.exports = {
   homeMenu,
   sendLanguageKeyboard,
   saveTargetlang,
   requestTranslation,
+  resetSettings,
 };

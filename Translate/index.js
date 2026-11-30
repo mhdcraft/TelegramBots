@@ -5,11 +5,13 @@ const {
   sendLanguageKeyboard,
   saveTargetlang,
   requestTranslation,
+  resetSettings,
 } = require("./actions");
 const {
   googleDestinationLanguage,
   microsoftDestinationLanguage,
   yandexDestinationLanguage,
+  resetSettingsInlineKeyboard,
 } = require("./components");
 const { client } = require("./lib/redis");
 
@@ -39,6 +41,8 @@ bot.on("callback_query", async (ctx) => {
       });
     } else if (Languages.includes(data)) {
       await saveTargetlang({ ctx, lang: data });
+    } else if (data === "reset") {
+      await resetSettings(ctx);
     }
   } catch (err) {
     console.error(err);
@@ -60,7 +64,10 @@ bot.on("message", async (ctx) => {
       targetLang,
       userText,
     });
-    await ctx.reply({ text: translated || "ترجمه‌ای برنگشت!" });
+    await ctx.reply({
+      text: translated || "ترجمه‌ای برنگشت!",
+      reply_markup: resetSettingsInlineKeyboard,
+    });
     await client.expire(clientKey, 60 * 60 * 24);
   } catch (err) {
     console.error(err.response?.data ?? err.message);
