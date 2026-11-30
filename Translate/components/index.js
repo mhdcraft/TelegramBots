@@ -7,6 +7,24 @@ const homeMenuInlineKeyboard = new InlineKeyboardBuilder()
   .text("ترجمه با یاندکس (IR)", "yandex")
   .build();
 
+const googleDestinationLanguage = new InlineKeyboardBuilder()
+  .text("فارسی", "fa")
+  .text("انگلیسی", "en")
+  .build();
+
+const microsoftDestinationLanguage = new InlineKeyboardBuilder()
+  .text("فارسی", "fa")
+  .text("انگلیسی", "en")
+  .build();
+
+const yandexDestinationLanguage = new InlineKeyboardBuilder()
+  .text("فارسی", "fa")
+  .text("انگلیسی", "en")
+  .build();
+
 module.exports = {
   homeMenuInlineKeyboard,
+  googleDestinationLanguage,
+  microsoftDestinationLanguage,
+  yandexDestinationLanguage,
 };
