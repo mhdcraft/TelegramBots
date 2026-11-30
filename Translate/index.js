@@ -58,20 +58,30 @@ bot.on("message", async (ctx) => {
   const { provider, targetLang } = await client.hGetAll(clientKey);
   if (!provider || !targetLang) return homeMenu(ctx);
 
+  const loading = await ctx.reply({ text: "درحال ترجمه... ⌛" });
+
+  const editLoading = async (params) => {
+    ctx.api.editMessageText({
+      chat_id: ctx.chatId,
+      message_id: loading.message_id,
+      ...params,
+    });
+  };
+
   try {
     const translated = await requestTranslation({
       provider,
       targetLang,
       userText,
     });
-    await ctx.reply({
+    await editLoading({
       text: translated || "ترجمه‌ای برنگشت!",
       reply_markup: resetSettingsInlineKeyboard,
     });
     await client.expire(clientKey, 60 * 60 * 24);
   } catch (err) {
     console.error(err.response?.data ?? err.message);
-    await ctx.reply({ text: "ترجمه با خطا مواجه شد، دوباره امتحان کن" });
+    await editLoading({ text: "ترجمه با خطا مواجه شد، دوباره امتحان کن ❌" });
   }
 });
 
