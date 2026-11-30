@@ -1,11 +1,17 @@
 require("dotenv").config();
 const { Bot } = require("node-telegram-bot-api");
-const { homeMenu, sendLanguageKeyboard, saveTargetlang } = require("./actions");
+const {
+  homeMenu,
+  sendLanguageKeyboard,
+  saveTargetlang,
+  requestTranslation,
+} = require("./actions");
 const {
   googleDestinationLanguage,
   microsoftDestinationLanguage,
   yandexDestinationLanguage,
 } = require("./components");
+const { client } = require("./lib/redis");
 
 const token = process.env.BOT_TOKEN;
 
@@ -36,6 +42,29 @@ bot.on("callback_query", async (ctx) => {
     }
   } catch (err) {
     console.error(err);
+  }
+});
+
+bot.on("message", async (ctx) => {
+  const userText = ctx.message.text;
+  if (!userText) return ctx.reply({ text: "لطفا فقط متن بفرست 🙂" });
+  if (userText.startsWith("/")) return;
+
+  const clientKey = `user:${ctx.chatId}`;
+  const { provider, targetLang } = await client.hGetAll(clientKey);
+  if (!provider || !targetLang) return homeMenu(ctx);
+
+  try {
+    const translated = await requestTranslation({
+      provider,
+      targetLang,
+      userText,
+    });
+    await ctx.reply({ text: translated || "ترجمه‌ای برنگشت!" });
+    await client.expire(clientKey, 60 * 60 * 24);
+  } catch (err) {
+    console.error(err.response?.data ?? err.message);
+    await ctx.reply({ text: "ترجمه با خطا مواجه شد، دوباره امتحان کن" });
   }
 });
 
