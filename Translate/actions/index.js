@@ -16,7 +16,15 @@ const sendLanguageKeyboard = async ({ ctx, provider, keyboard }) => {
   });
 };
 
+const saveTargetlang = async ({ ctx, lang }) => {
+  await client.hSet(`user:${ctx.chatId}`, { targetLang: lang });
+  await ctx.editMessageText({
+    text: msgList.send_text,
+  });
+};
+
 module.exports = {
   homeMenu,
   sendLanguageKeyboard,
+  saveTargetlang,
 };

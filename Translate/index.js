@@ -1,6 +1,6 @@
 require("dotenv").config();
 const { Bot } = require("node-telegram-bot-api");
-const { homeMenu, sendLanguageKeyboard } = require("./actions");
+const { homeMenu, sendLanguageKeyboard, saveTargetlang } = require("./actions");
 const {
   googleDestinationLanguage,
   microsoftDestinationLanguage,
@@ -18,6 +18,7 @@ const providerKeyboards = {
   microsoft: microsoftDestinationLanguage,
   yandex: yandexDestinationLanguage,
 };
+const Languages = ["fa", "en", "ar", "de"];
 
 bot.on("callback_query", async (ctx) => {
   await ctx.answerCallbackQuery();
@@ -30,6 +31,8 @@ bot.on("callback_query", async (ctx) => {
         provider: data,
         keyboard: providerKeyboards[data],
       });
+    } else if (Languages.includes(data)) {
+      await saveTargetlang({ ctx, lang: data });
     }
   } catch (err) {
     console.error(err);
